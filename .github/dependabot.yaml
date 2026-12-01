@@ -1,10 +1,17 @@
 version: 2
 
+# Each ecosystem's updates arrive as one pull request a month, not one per
+# package. Every pull request into main needs an approving review and a
+# branch that is up to date, so each merge sends the others back through
+# CI and review; one grouped pull request is reviewed and tested once.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
 
   # scripts/requirements.txt is compiled from requirements.in with hashes;
   # Dependabot re-runs pip-compile and keeps the hashes current.
@@ -12,3 +19,6 @@ updates:
     directory: /scripts
     schedule:
       interval: monthly
+    groups:
+      python-tools:
+        patterns: ["*"]
