@@ -54,6 +54,12 @@ jobs:
       - name: Release zip builds
         run: python3 scripts/package_release.py
 
+      # The zip uploaded to the existing OpenAI listing rewrites two fields
+      # of plugin.json. Built here so a change to the manifest's shape that
+      # breaks the rewrite fails a pull request, not the next upload.
+      - name: OpenAI upload zip builds
+        run: python3 scripts/package_release.py --openai-upload
+
       - name: No CRLF anywhere
         run: |
           if git ls-files -z | xargs -0 grep -lI $'\r' -- ; then
