@@ -7,7 +7,8 @@ license, the README, skills/ and assets/. Left out: shared-references/
 
 Deterministic: entries sorted, one fixed timestamp. Pass --check-tag
 vX.Y.Z to fail if it does not match plugin.json.
-Use --openai-upload to build a ZIP for the existing OpenAI listing.
+Use --openai-upload to build a ZIP with the existing OpenAI listing's
+package name and support URL.
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ TOP_LEVEL = (
 TREES = ("skills", "assets")
 
 OPENAI_PACKAGE_NAME = "app-6aa82bfa4cb08191898f950f28cff258"
+OPENAI_SUPPORT_URL = "https://lmty.com/support"
 
 
 def main() -> int:
@@ -56,6 +58,7 @@ def main() -> int:
         blob = (ROOT / name).read_bytes()
         if args.openai_upload and name == "plugin.json":
             manifest["name"] = OPENAI_PACKAGE_NAME
+            manifest["extensions"]["com.openai"]["interface"]["supportURL"] = OPENAI_SUPPORT_URL
             blob = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         files.append((name, blob))
     for tree in TREES:
