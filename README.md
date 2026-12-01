@@ -336,12 +336,14 @@ these skills exists to stop one of them.
 
 Every skill was tested against three models from different vendors, with a
 fourth model grading each answer against written checks. Both versions of
-each answer had the same facts from LMTY; only the skill differed. On the
-first run, answers passed 93% to 94% of their checks with the skill,
-against 61% to 69% without it. The right skill was chosen for 92% to 98% of
-example requests, depending on the skill family, including requests written
-to sit on the boundary between two skills. The reworked and new skills were
-also run live in Claude Code, Codex, and Grok Build in November 2026.
+each answer had the same LMTY context; only the skill differed. On the
+first run, answers passed 94% of checks with the skill for the company
+research and social listening skills tested first (67% without), 94% for
+those added later (61% without), and 93% for the competitive skills (69%
+without). The right skill was chosen for 95%, 98%, and 92% of example
+requests in those three groups, including requests written to sit on the
+boundary between two skills. The reworked and new skills were also run live
+in Claude Code, Codex, and Grok Build in November 2026.
 
 The test criteria are kept out of this repository on purpose: a skill should
 not ship with its own answer key.
