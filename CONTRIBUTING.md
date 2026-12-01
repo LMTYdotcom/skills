@@ -237,7 +237,13 @@ auto-merge for a Dependabot pull request, but only for a patch or minor
 update - a major bump stays a human decision. Auto-merge is a wait, not
 a bypass: `main` requires the Validate jobs to pass, and without that
 protection auto-merge would land the update immediately instead of
-holding it until CI agrees.
+holding it until CI agrees. `main` also requires an approving review,
+so a Dependabot pull request merges once a person approves it.
+
+`dependabot.yaml` groups each ecosystem's updates into one pull request
+a month, one for the actions and one for the Python tools. A group that
+holds a major bump counts as a major update, so auto-merge stays off for
+the whole pull request.
 
 YAML files use the `.yaml` extension, which is the one the YAML spec
 recommends. The three files under `.github/ISSUE_TEMPLATE/` are the
